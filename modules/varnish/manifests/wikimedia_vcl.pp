@@ -1,6 +1,6 @@
 # @summary resource to create a vcl file
 # @param varnish_testing indicate if this is a testing environment
-# @param vcl_config A hash if vcl config
+# @param vcl_config A hash of VCL config
 # @param backend_caches list of backend caches
 # @param backend_options hash of backend configs
 # @param dynamic_backend_caches set to true if dynamic backend caches
@@ -13,7 +13,7 @@
 # @param wikimedia_trust wikimedia owned trusted
 # @param wikimedia_domains wikimedia production owned domains
 # @param wmcs_domains wikimedia cloud services owned domains
-# @param template_path path t the template
+# @param template_path path to the template
 # @param vcl name of vcl include
 # @param ratelimit_flags a hash of flags to enable various rate-limiting functions
 define varnish::wikimedia_vcl (
