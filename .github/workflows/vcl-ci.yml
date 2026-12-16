@@ -1,8 +1,9 @@
 name: Varnish CI
 
-# A first step toward T216140 ("Investigating using CI to automate testing VCL changes against
-# all cluster/dc combos"): every pull request that touches the Varnish module has its
-# manifests parsed before it can merge. Demo fork; not made or endorsed by Wikimedia.
+# Toward T216140 ("Investigating using CI to automate testing VCL changes against all
+# cluster/dc combos"): every pull request that touches the Varnish module has its manifests
+# parsed and every VCL template compiled as ERB before it can merge.
+# Demo fork; not made or endorsed by Wikimedia.
 on:
   pull_request:
     paths:
@@ -29,3 +30,13 @@ jobs:
         run: gem install --no-document puppet -v '~> 8.0'
       - name: Parse every Varnish manifest
         run: puppet parser validate modules/varnish/manifests/*.pp
+      - name: Compile every Varnish template
+        run: |
+          status=0
+          for template in modules/varnish/templates/*.erb; do
+            if ! erb -P -x -T - "$template" | ruby -c > /dev/null; then
+              echo "::error file=$template::does not compile as ERB"
+              status=1
+            fi
+          done
+          exit $status
