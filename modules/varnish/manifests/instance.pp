@@ -1,5 +1,5 @@
 # @summary configure a varnish instance
-# @param vcl_config A hash if vcl config
+# @param vcl_config A hash of VCL config
 # @param tcp_addrs a list of TCP [ip]:port to listen on
 # @param admin_port the port for admin operations
 # @param runtime_params A hash of runtime parameters
@@ -11,9 +11,9 @@
 # @param backend_options hash of backend configs
 # @param backends_in_etcd indicate if backends are in etcd
 # @param extra_vcl list of extra VCLs
-# @param separate_vcl list of addtional VCLs
+# @param separate_vcl list of additional VCLs
 # @param wikimedia_nets wikimedia owned networks
-# @param wikimedia_trust wikimedia owned truested
+# @param wikimedia_trust wikimedia owned trusted
 # @param wikimedia_domains a list of wikimedia productions domains
 # @param wmcs_domains a list of wikimedia cloud services domains
 # @param listen_uds list of uds for varnish
