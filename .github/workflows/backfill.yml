@@ -31,4 +31,5 @@ jobs:
           repository: wikimedia/operations-puppet
           since: ${{ inputs.since }}
           dry-run: ${{ inputs.dry-run }}
+          max-commits: '60000'
           extra-key-pattern: 'Bug: (T\d+)'
