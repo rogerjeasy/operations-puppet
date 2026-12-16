@@ -1,0 +1,31 @@
+name: Varnish CI
+
+# A first step toward T216140 ("Investigating using CI to automate testing VCL changes against
+# all cluster/dc combos"): every pull request that touches the Varnish module has its
+# manifests parsed before it can merge. Demo fork; not made or endorsed by Wikimedia.
+on:
+  pull_request:
+    paths:
+      - 'modules/varnish/**'
+      - '.github/workflows/vcl-ci.yml'
+  push:
+    branches: [production]
+    paths:
+      - 'modules/varnish/**'
+      - '.github/workflows/vcl-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - name: Install Puppet
+        run: gem install --no-document puppet -v '~> 8.0'
+      - name: Parse every Varnish manifest
+        run: puppet parser validate modules/varnish/manifests/*.pp
