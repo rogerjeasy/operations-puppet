@@ -1,0 +1,52 @@
+name: Deploy
+
+# The demo fork's production: a GitHub Pages site showing what is deployed. When the deploy
+# succeeds, the last step reports it to Sore Spot, which heals the sore spots of the follow-ups
+# the deployed pull request names.
+on:
+  push:
+    branches: [production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  pull-requests: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the page
+        run: |
+          mkdir -p _site
+          {
+            echo '<!doctype html><meta charset="utf-8"><title>Deployed: operations-puppet demo fork</title>'
+            echo '<body style="font-family:system-ui;max-width:52rem;margin:3rem auto;line-height:1.5">'
+            echo '<h1>Deployed to production</h1>'
+            echo "<p>Commit <code>${GITHUB_SHA::12}</code>, run ${GITHUB_RUN_NUMBER}, $(date -u '+%d %b %Y %H:%M UTC').</p>"
+            echo "<p>$(git log -1 --format=%s | sed 's/&/\&amp;/g; s/</\&lt;/g')</p>"
+            echo '<p>A demo fork of <a href="https://github.com/wikimedia/operations-puppet">wikimedia/operations-puppet</a> used to show Sore Spot. Not made or endorsed by Wikimedia.</p>'
+          } > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+      - id: pages
+        uses: actions/deploy-pages@v4
+
+      # Only after the deploy succeeded.
+      - uses: rogerjeasy/sore-spot/github@main
+        if: success()
+        with:
+          bridge-url: ${{ secrets.SORE_SPOT_BRIDGE_URL }}
+          bridge-secret: ${{ secrets.SORE_SPOT_BRIDGE_SECRET }}
+          mode: deployment
+          environment: production
+          repository: wikimedia/operations-puppet
