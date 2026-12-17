@@ -6,7 +6,6 @@ name: Deploy
 on:
   push:
     branches: [production]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -42,7 +41,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
       # Only after the deploy succeeded.
-      - uses: rogerjeasy/sore-spot/github@main
+      - uses: rogerjeasy/sore-spot/github@v1
         if: success()
         with:
           bridge-url: ${{ secrets.SORE_SPOT_BRIDGE_URL }}
