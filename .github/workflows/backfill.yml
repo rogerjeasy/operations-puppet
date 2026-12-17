@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: rogerjeasy/sore-spot/github@main
+      - uses: rogerjeasy/sore-spot/github@v1
         with:
           bridge-url: ${{ secrets.SORE_SPOT_BRIDGE_URL }}
           bridge-secret: ${{ secrets.SORE_SPOT_BRIDGE_SECRET }}
