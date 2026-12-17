@@ -15,18 +15,19 @@ jobs:
     if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
-      - uses: rogerjeasy/sore-spot/github@main
+      - uses: rogerjeasy/sore-spot/github@v1
         with:
           bridge-url: ${{ secrets.SORE_SPOT_BRIDGE_URL }}
           bridge-secret: ${{ secrets.SORE_SPOT_BRIDGE_SECRET }}
           mode: check
+          wait-for-confirmation: '20'
           repository: wikimedia/operations-puppet
 
   fix-files:
     if: github.event.action == 'closed' && github.event.pull_request.merged
     runs-on: ubuntu-latest
     steps:
-      - uses: rogerjeasy/sore-spot/github@main
+      - uses: rogerjeasy/sore-spot/github@v1
         with:
           bridge-url: ${{ secrets.SORE_SPOT_BRIDGE_URL }}
           bridge-secret: ${{ secrets.SORE_SPOT_BRIDGE_SECRET }}
