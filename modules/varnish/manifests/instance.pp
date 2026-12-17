@@ -55,7 +55,7 @@ define varnish::instance(
     Stdlib::Filemode        $uds_mode          = '700',
     Stdlib::Unixpath        $privileged_uds   = '/run/varnish-privileged.socket',
     Boolean                 $enable_monitoring = true,
-    Integer[1]              $thread_pool_max   = 5000,
+    Integer[1]              $thread_pool_max   = 6000,
     Optional[String]        $vsl_size          = undef,
     Boolean                 $etcd_filters      = false,
     Boolean                 $ip_reputation     = false,
