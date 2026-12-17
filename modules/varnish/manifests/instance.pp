@@ -12,8 +12,9 @@
 # @param backends_in_etcd indicate if backends are in etcd
 # @param extra_vcl list of extra VCLs
 # @param separate_vcl list of addtional VCLs
-# @param wikimedia_nets wikimedia owned networks
-# @param wikimedia_trust wikimedia owned truested
+# @param wikimedia_nets wikimedia owned networks; never empty (WMR-6, T216140: an empty list
+#   redirected every upload and maps request on 11 February 2019)
+# @param wikimedia_trust wikimedia owned trusted networks; never empty
 # @param wikimedia_domains a list of wikimedia productions domains
 # @param wmcs_domains a list of wikimedia cloud services domains
 # @param listen_uds list of uds for varnish
@@ -45,8 +46,8 @@ define varnish::instance(
     Boolean                 $backends_in_etcd  = true,
     Array                   $extra_vcl         = [],
     Array                   $separate_vcl      = [],
-    Array                   $wikimedia_nets    = [],
-    Array                   $wikimedia_trust   = [],
+    Array[String[1], 1]     $wikimedia_nets,
+    Array[String[1], 1]     $wikimedia_trust,
     Array[Stdlib::Fqdn]     $wikimedia_domains = [],
     Array[Stdlib::Fqdn]     $wmcs_domains      = [],
     Array[Stdlib::Unixpath] $listen_uds        = [],
